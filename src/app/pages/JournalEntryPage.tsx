@@ -28,7 +28,6 @@ export default function JournalEntryPage() {
 
   const next = journalEntries.length > 1 ? journalEntries[(journalEntries.indexOf(entry) + 1) % journalEntries.length] : null;
   const images = entry.images?.filter((image) => image.src) ?? [];
-  const position = journalEntries.length - 1 - journalEntries.indexOf(entry);
   // `body` paragraphs come first as an untitled section, then any titled sections.
   const sections = [
     ...(entry.body.length ? [{ heading: undefined, paragraphs: entry.body }] : []),
@@ -57,7 +56,7 @@ export default function JournalEntryPage() {
           </header>
           <div className="article-body">
             <aside>
-              <span>Entry {String(position).padStart(3, "0")}</span>
+              <span>Entry {entry.index}</span>
               <div
                 className="article-progress"
                 role="progressbar"

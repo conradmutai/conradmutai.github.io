@@ -241,6 +241,7 @@ export type JournalImage = {
 export type JournalEntry = {
   slug: string; // URL: /journal/<slug>. Lowercase-with-dashes, e.g. "first-entry"
   date: string; // e.g. "Sep 27, 2026"
+  index: string;
   category: string; // e.g. "Movies", "Sports", "Life"
   series?: string;
   title: string;
@@ -263,6 +264,7 @@ export const journalEntries: JournalEntry[] = [
   {
     slug: "New beginnings",
     date: "Sep 27th, 2026",
+    index: '001',
     category: "My thoughts",
     title: "A New Dawn",
     excerpt: "Pushing my thoughts out to the world even though they might not seem relevant.",
@@ -276,6 +278,7 @@ export const journalEntries: JournalEntry[] = [
     slug: "One Piece is the Greatest Piece of Fiction",
     date: "Sep 28th, 2026",
     category: "Movies/TV",
+    index: '002',
     series: "One Piece",
     title: "Why I Fell in Love with One Piece - Part 1",
     rating: 5.0,
@@ -320,5 +323,64 @@ export const journalEntries: JournalEntry[] = [
       { src: "/journal/one-piece-team.webp", alt: "Original four Straw Hats" },
       { src: "/journal/shanks.webp", alt: "Shanks the GOAT." },
     ],
+  },
+  {
+    slug: "Arabasta's Cry for Help",
+    date: "Oct 7th, 2026",
+    category: "Movies/TV",
+    index: '003',
+    series: "One Piece",
+    title: "Why I Fell in Love with One Piece - Part 2",
+    rating: 5.0,
+    excerpt: "Arabasta Saga - Friendship, Political Manipulation, the Cost of Revolution",
+    body: [
+      "The introductions are over now, the crew is established and now it is starting to get serious. The Arabasta saga shows us that the Straw Hats are in business now and they are making a mark for themselves, with the crew embarking on a journey to free a country from the shackles of a ruthless leader in the form of Crocodile.",
+      { src: "/journal/one-piece/luffy-mocking-sanji.webp", alt: "Luffy Taking a Piss at Sanji", caption: "Luffy mocks Sanji's cigarette obssession."},
+      "I really enjoyed this saga as even though it still maintained the comedic-nature of One Piece it slowly becomes more direct about its reflection to real life affairs and brings in the deeper conversations of the state if affairs across the Middle East around the time Oda wrote this."
+    ],
+    sections: [
+      {
+        heading: "Friendship and Allyship",
+        paragraphs: [
+          "The introduction of Vivi and the bond she forms with the Strawhats displays one of the key story thesis of One Piece as a whole, friendship. This theme is something quite overused in anime let alone media in general, and yet what Oda does with it makes it feel so special, and made me forget about the \"power of friendship\" trope.",
+          "We first encounter Vivi as Miss Wednesday, an agent of Baroque Works. She was initially this enemy who was on the other side of the fight with the Straw Hats before her plead for help. In which once she was defeated she admitted her desire for her country to be freed from the shackles of Crocodile. The Straw Hats had a mix of opinions ranging from swift acceptance, to stubborn pushabck, however, Luffy's choise to choose to help instnatly was one that seperated One Piece from the rest to me. The lack of care about past bouts and the understanding for her struggle is one that continued to make me feel attached to this show. The display of true empathy for her situation, built this image of what it is to be someone who truly is free, as is the desire of Luffy's character; in this instance free of hate and worry.",
+          { src: "/journal/one-piece/luffy-offers.webp", alt: "Luffy demands to help Vivi", caption: "Luffy demands to help Vivi"},
+          "This alone is what seperates One Piece from so many anime's I have watched, the idea that to be true ally to those around you, and the idea to help those when you can, and to recognize when some people needs help and won't accept your help.",
+        ],
+      },
+      {
+        heading: "Political Manipulation",
+        paragraphs: [
+          "Political manipulation exists everywhere in our world, and a lot of people are scared to talk about it, either because they fear for their safety or because they don't want to get wrapped up in controversy. Oda doesn't seem to share that fear. Arabasta is built on the idea that you don't need to beat a king in battle to take his country, you just need to make his own people turn on him.",
+          { src: "/journal/one-piece/dance-powder.webp", alt: "Dance powder falling", caption: "Dance Powder Storage"},
+          "Crocodile's plan hinges on Dance Powder, the stuff that forces rain out of the sky. He used it to cause droughts across the kingdom while making it look like King Cobra was the one behind it, hoarding the rain for himself while everyone else suffered. The people didn't see a villain pulling strings in the background, they saw a king who had apparently betrayed them. That's the part that gets me. Crocodile never has to raise an army against Cobra because the rebellion does the work for him.",
+          { src: "/journal/one-piece/rebels.webp", alt: "Arabasta Rebel Army", caption: "The Arabasta Rebel"},
+          "What makes it hit harder is that the rebels aren't wrong to be angry. They're hungry, thirsty, and watching their homes dry up, and their anger is completely justified, it's just pointed at the wrong person. Crocodile takes real suffering and weaponizes it, and the scariest part is that the people fighting and dying for the cause genuinely believe they're doing the right thing.",
+          "It reminds me of how real conflicts get manufactured or steered, where a crisis is created or exploited and then pinned on the people in charge so the public does the destabilizing for you. I don't think Oda needed a specific event for this, it's just a pattern that keeps showing up in the real world, and that's why this saga still feels so relevant."
+        ]
+      },
+      {
+        heading: "The Cost of Revolution",
+        paragraphs: [
+          "Oda reminds us that revolution comes at a cost, and that raising the sword shouldn't be the first response to political manipulation, because sometimes we don't have all the facts. Arabasta's fight started as a cause that people like Koza, the leader of the rebel army, believed was right, but it turned into bloodshed that led them down a path of destruction.",
+          { src: "/journal/one-piece/koza.jpg", alt: "Koza", caption: "Koza after the rebels march to Alubarna" },
+          "One thing I can't ignore is that, as an African, I can credit rebellions for the freedom I have today. Back in my home country of Uganda, the Bush War freed our people from a brutal and bloody regime, and when you're being oppressed, there is usually a clear power you have to stand up to. The Arabasta Rebel Army believed that's exactly what they were doing. They were trying to free their people and feed those with empty stomachs, but their fight ended up killing their own countrymen.",
+          "The difference is that the people who fought in Uganda knew who their oppressor was, and Arabasta's rebels didn't. Their anger was real, but Crocodile had aimed it at the wrong man, and the whole uprising was a plot for him to take over the nation. That's why One Piece's message hits me the way it does: the fight itself isn't the mistake, but fighting without the facts is.",
+          { src: "/journal/one-piece/vivi-war-stop.webp", alt: "Vivi's plead to stop", caption: "Vivi aksing the people to stop fighiting amongst each other." },
+          "Vivi in this situation stands as a representation of all those innocent people who get caught up in the act of a revolution, those who are helpless and get hurt. Their desire for it all to stop and them to live a life they once were able to live in the past. She represents the ultimate cost of rebellion to those who cannot stand to fight on either side, but yet still suffer from their outcome. This truly is what makes One Piece special to me as it reflects on a reality just like that of the Bush War in Uganda where mothers and children suffered from the fight amongst the men."
+        ]
+      },
+      {
+        heading: "To Conclude",
+        paragraphs: [
+          { src: "/journal/one-piece/unity.png", alt: "Goodbye", caption: "A tear-jerking goodbye after the Straw Hats long voyage to freeing Arabasta." },
+          "Ultimately, Arabasta is a saga which as I reflect on was truly what made Echiiro Oda's One Piece stand out to me as one of the greatest pieces of media I have consumed. The messages conveyed, ranging from friendship, to the idea of political manipulation, and the unfortunate cost of revolution. It was special, which led to me giving it a 5/5 rating.",
+        ]
+      }
+    ],
+    images: [
+      { src: "/journal/one-piece/arabasta.jpeg", alt: "The Big Battle"},
+      { src: "/journal/one-piece/unity.png", alt: "Arabasta's Goodbye"}
+    ]
   },
 ];

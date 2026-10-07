@@ -14,9 +14,10 @@ export default function JournalPage() {
           <p>Movies, sports, and whatever else is on my mind when I'm not building things.</p>
         </section>
         <section className="writing-index">
-          {journalEntries.map((entry, i) => (
+          <div className="index-labels"><span>Entry</span><span>Journal</span><span>Filed under</span></div>
+          {journalEntries.map((entry) => (
             <Link className="writing-card" to={`/journal/${entry.slug}`} key={entry.slug}>
-              <span className="writing-number">{String(journalEntries.length - 1 - i).padStart(3, "0")}</span>
+              <span className="writing-number">{entry.index}</span>
               <div>
                 {(entry.date || entry.rating !== undefined) && (
                   <div className="post-meta">
