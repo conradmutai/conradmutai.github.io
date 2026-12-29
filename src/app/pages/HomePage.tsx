@@ -182,7 +182,7 @@ function ProjectVisual({ type }: { type: Project["visual"] }) {
             </div>
           ))}
         </div>
-        <span className="gpt-note">head 3 / 4 · causal mask</span>
+        <span className="gpt-note">head 3 / 8 · causal mask</span>
       </div>
     );
   }
@@ -223,10 +223,27 @@ function ProjectVisual({ type }: { type: Project["visual"] }) {
           )}
         </div>
         <div className="voxel-hud">
-          <span>chunk 16³</span>
-          <span>greedy meshing</span>
+          <span>chunk 16×256×16</span>
+          <span>face culling</span>
           <span>glsl</span>
         </div>
+      </div>
+    );
+  }
+  if (type === "autograd") {
+    return (
+      <div className="visual autograd-visual" aria-hidden="true">
+        <svg viewBox="0 0 320 170">
+          <path className="fwd" d="M52 40H112M52 100H92L118 52M148 40H200M52 145H180L206 52M236 40H270" />
+          <path className="bwd" d="M270 50H236M200 50H148M112 50H52" />
+          {[["x", 36, 40], ["w", 36, 100], ["b", 36, 145], ["@", 130, 40], ["+", 218, 40], ["L", 286, 40]].map(([label, x, y]) => (
+            <g key={label}>
+              <circle cx={x} cy={y} r="17" />
+              <text x={x} y={Number(y) + 4}>{label}</text>
+            </g>
+          ))}
+        </svg>
+        <span className="autograd-note">loss.backward() · reverse topological order</span>
       </div>
     );
   }

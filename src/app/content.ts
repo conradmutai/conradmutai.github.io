@@ -36,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         heading: "Project A — Custom CUDA Kernel",
-        flag: { level: "critical", label: "Critical for this track", target: "October – mid-November 2026" },
+        flag: { level: "critical", label: "Critical for this track", target: "December 30, 2026 – February 14, 2027" },
         paragraphs: ["The most direct signal for NVIDIA and any GPU-adjacent infra team."],
         items: [
           "CUDA fundamentals — threads, blocks, warps, shared memory (1–2 week ramp-up)",
@@ -50,7 +50,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Project B — OSS Contribution to a Real ML Systems Project",
-        flag: { level: "high", label: "Highest single-item signal for this track", target: "November – December 2026" },
+        flag: { level: "high", label: "Highest single-item signal for this track", target: "Mid-February – March 2027" },
         paragraphs: [
           "Neither existing roadmap fully captures this, but for ML infra specifically it out-signals a solo project because it proves you can operate inside someone else's large, unfamiliar codebase — which is the actual job.",
         ],
@@ -63,7 +63,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Project C — Toy Compiler (Stretch)",
-        flag: { level: "stretch", label: "Higher-value here than on the general SWE track", target: "January 2027 if time allows" },
+        flag: { level: "stretch", label: "Higher-value here than on the general SWE track", target: "May 2027 onward, if time allows" },
         paragraphs: [
           "Frameworks like Triton, XLA, and TorchInductor are compilers that lower ML ops to hardware — this is a closer analog to real ML-infra work than it is to general SWE.",
         ],
@@ -157,7 +157,7 @@ export type Project = {
   description: string;
   tags: string[];
   category: ProjectCategory;
-  visual: "digits" | "cnn" | "gpt" | "asm" | "voxel" | "pitch";
+  visual: "digits" | "cnn" | "gpt" | "asm" | "voxel" | "pitch" | "autograd";
 };
 
 export type ProjectCategory = "Machine learning" | "Systems" | "Graphics";
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     number: "04",
     title: "Football Tactical Intelligence",
     url: "https://github.com/conradmutai/Football-Tactical-Intelligence-and-Analysis-Tool",
-    description: "A model utilizing vision AI to analyze players and provide player valuation based off their performance.",
+    description: "A computer vision pipeline that tracks players from match footage and works out possession, formations, and per-player distance and sprint stats.",
     tags: ["Python", "PyTorch", "OpenCV"],
     category: "Machine learning",
     visual: "pitch",
@@ -214,18 +214,26 @@ export const projects: Project[] = [
     number: "06",
     title: "Voxel Engine",
     url: "https://github.com/conradmutai/Voxel-Engine",
-    description: "TODO: project description — the repo has no description on GitHub yet.",
+    description: "An open-world voxel engine written from scratch in C++ and OpenGL, with infinite chunk streaming on a thread pool and compressed chunk saves.",
     tags: ["C++", "GLSL", "CMake"],
     category: "Graphics",
     visual: "voxel",
   },
+  {
+    number: "07",
+    title: "Autograd Engine",
+    url: "https://github.com/conradmutai/autograd-engine",
+    description: "A reverse-mode automatic differentiation engine built on NumPy, with SGD and Adam, checked against numerical gradients and PyTorch.",
+    tags: ["Python", "NumPy"],
+    category: "Machine learning",
+    visual: "autograd",
+  },
 ];
 
-// TODO: replace the email and LinkedIn URL — these are prototype placeholders.
 export const siteLinks = {
   email: "conrad.mutai@gmail.com",
   github: "https://github.com/conradmutai",
-  linkedin: "https://linkedin.com",
+  linkedin: "https://www.linkedin.com/in/conradmutai",
 };
 
 /* ------------------------------------------------------------------ */
